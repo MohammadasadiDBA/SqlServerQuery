@@ -3,7 +3,7 @@
     Category: Security / Login Management
     Purpose:
       Lists SQL and Windows logins, enabled/disabled state, create/modify dates,
-      default database, and server-role memberships.
+      default database, SQL-login password policy flags, and server-role memberships.
 
     Requirements:
       SQL Server 2016+.
@@ -27,10 +27,12 @@ SELECT
     sp.modify_date,
     sp.default_database_name,
     sp.default_language_name,
-    sp.is_policy_checked,
-    sp.is_expiration_checked,
+    sl.is_policy_checked,
+    sl.is_expiration_checked,
     roles.name AS server_role
 FROM sys.server_principals AS sp
+LEFT JOIN sys.sql_logins AS sl
+    ON sl.principal_id = sp.principal_id
 LEFT JOIN sys.server_role_members AS srm
     ON srm.member_principal_id = sp.principal_id
 LEFT JOIN sys.server_principals AS roles
