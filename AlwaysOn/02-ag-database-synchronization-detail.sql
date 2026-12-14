@@ -16,7 +16,7 @@ FROM sys.dm_hadr_database_replica_states AS drs
 JOIN sys.availability_replicas AS ar ON ar.replica_id=drs.replica_id
 JOIN sys.availability_groups AS ag ON ag.group_id=ar.group_id
 LEFT JOIN sys.dm_hadr_availability_replica_states AS ars
-  ON ars.replica_id=drs.replica_id AND ars.is_local=1
+  ON ars.replica_id=drs.replica_id
 LEFT JOIN sys.availability_databases_cluster AS adc
   ON adc.group_id=drs.group_id AND adc.group_database_id=drs.group_database_id
 ORDER BY ag.name,adc.database_name,ar.replica_server_name;
