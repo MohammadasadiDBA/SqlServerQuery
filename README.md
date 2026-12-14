@@ -2,7 +2,7 @@
 
 A practical, searchable collection of SQL Server diagnostic and operational scripts.
 
-The repository is organized around recurring DBA tasks: performance troubleshooting, blocking, security auditing, Always On health, backup history, database capacity, wait statistics, and index analysis.
+The repository is organized around recurring DBA tasks: performance troubleshooting, blocking and deadlocks, security auditing, Always On health, backup history, database capacity, wait statistics, and index analysis.
 
 > **Safety first:** Review every script and test it in a non-production environment before production use. Most scripts are read-only, but DMV output can be expensive on very busy instances. Never run generated index recommendations or maintenance actions without workload analysis and a change plan.
 
@@ -12,10 +12,11 @@ The repository is organized around recurring DBA tasks: performance troubleshoot
 |---|---|
 | [Performance](Performance/) | Active and long-running requests, expensive cached queries, Query Store, buffer cache |
 | [Blocking](Blocking/) | Blocking chains and open transactions |
+| [Deadlocks](Deadlocks/) | Deadlock XML captured by the built-in system_health session |
 | [Security](Security/) | Logins, active sessions, database users and permissions |
 | [AlwaysOn](AlwaysOn/) | Availability Group and replica health |
 | [Backup](Backup/) | Backup history and latest backup status |
-| [Monitoring](Monitoring/) | Wait statistics |
+| [Monitoring](Monitoring/) | Wait statistics and failed SQL Agent jobs |
 | [DatabaseHealth](DatabaseHealth/) | File size, autogrowth, log utilization, isolation settings |
 | [Indexes](Indexes/) | Missing-index investigation |
 | [Templates](Templates/) | Reusable query documentation template |
@@ -51,12 +52,11 @@ Scripts target SQL Server 2016+ unless stated otherwise. Version-specific featur
 
 ## Planned additions
 
-- Deadlock XML analysis
 - TempDB diagnostics
-- SQL Agent job and job-history audit
 - Database integrity-check history
 - Backup retention and restore validation
 - Server configuration and capacity baseline
+- Extended Events deadlock event-file reader
 
 ## Disclaimer
 
