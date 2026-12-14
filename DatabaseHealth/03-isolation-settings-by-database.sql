@@ -12,8 +12,8 @@
       - ALLOW_SNAPSHOT_ISOLATION controls explicit SNAPSHOT transactions.
       - READ_COMMITTED_SNAPSHOT changes READ COMMITTED behavior to use row versions.
       - Enabling either option can have operational implications, including
-        version-store growth in TempDB (or the persistent version store when
-        Accelerated Database Recovery is enabled).
+        version-store growth in TempDB. With Accelerated Database Recovery enabled
+        (SQL Server 2019+), persistent version store behavior also matters.
       - This script only reports settings; it does not change them.
 */
 
@@ -24,8 +24,7 @@ SELECT
     state_desc,
     snapshot_isolation_state_desc,
     is_read_committed_snapshot_on,
-    recovery_model_desc,
-    is_accelerated_database_recovery_on
+    recovery_model_desc
 FROM sys.databases
 ORDER BY
     name;
