@@ -10,15 +10,15 @@ The repository is organized around recurring DBA tasks: performance troubleshoot
 
 | Area | Purpose |
 |---|---|
-| [Performance](Performance/) | Active and long-running requests, expensive cached queries, Query Store, buffer cache |
-| [Blocking](Blocking/) | Blocking chains and open transactions |
+| [Performance](Performance/) | Active/slow requests, plan cache, query hash, Query Store, buffer cache, STATISTICS IO/TIME |
+| [Blocking](Blocking/) | Blocking chains, open transactions, transaction state (@@TRANCOUNT / XACT_STATE) |
 | [Deadlocks](Deadlocks/) | Deadlock XML captured by the built-in system_health session |
-| [Security](Security/) | Logins, active sessions, database users and permissions |
-| [AlwaysOn](AlwaysOn/) | Availability Group and replica health |
-| [Backup](Backup/) | Backup history and latest backup status |
-| [Monitoring](Monitoring/) | Wait statistics and failed SQL Agent jobs |
-| [DatabaseHealth](DatabaseHealth/) | File size, autogrowth, log utilization, isolation settings |
-| [Indexes](Indexes/) | Missing-index investigation |
+| [Security](Security/) | Instance login/permission audit, active sessions, database users/permissions, NOLOCK usage scan |
+| [AlwaysOn](AlwaysOn/) | Availability Group health and per-database synchronization/queue details |
+| [Backup](Backup/) | Backup history, latest backup status, cleanup job discovery (no deletion) |
+| [Monitoring](Monitoring/) | Wait statistics, TempDB, SQL Agent history, Database Mail diagnostics |
+| [DatabaseHealth](DatabaseHealth/) | Instance/database inventory, file/log health, table/index space, isolation, CHECKDB history, shrink pre-checks, large-table column pre-check |
+| [Indexes](Indexes/) | Missing-index investigation, fragmentation and usage counters |
 | [Templates](Templates/) | Reusable query documentation template |
 
 ## Quick start
@@ -52,12 +52,23 @@ Scripts target SQL Server 2016+ unless stated otherwise. Version-specific featur
 
 ## Planned additions
 
-- TempDB diagnostics
-- Database integrity-check history
-- Backup retention and restore validation
-- Server configuration and capacity baseline
+- Backup retention policy planner and restore validation workflow
 - Extended Events deadlock event-file reader
+- Cross-instance collection and comparison reports
 
 ## Disclaimer
 
 This repository is a DBA reference library, not a substitute for change control, backups, workload testing, or production review. Review scripts before execution and remove environment-specific information before sharing results publicly.
+
+
+## Coverage based on recurring DBA questions
+
+The library also includes query patterns requested in earlier troubleshooting sessions:
+- Active versus connected logins, current sessions, currently executing requests, and slow-query identification.
+- Query Store versus plan-cache history, query hashes, execution plans, CPU, elapsed time, and logical/physical reads.
+- Buffer Pool and table/index allocation analysis; STATISTICS IO / STATISTICS TIME.
+- Transaction state, isolation level, Snapshot Isolation, and RCSI configuration.
+- TempDB allocation, SQL Agent job history, Database Mail errors, and backup-cleanup job discovery.
+- NOLOCK hint inventory, Availability Group per-database queues, CHECKDB last-known-good metadata, and large-table column-addition pre-checks.
+
+This is a curated set based on conversation context available to the assistant, not a guarantee that every historical chat or every query ever discussed has been exhaustively indexed. New query requests can be added as they arise.
