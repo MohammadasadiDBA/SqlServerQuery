@@ -10,14 +10,15 @@ The repository is organized around recurring DBA tasks: performance troubleshoot
 
 | Area | Purpose |
 |---|---|
-| [Performance](Performance/) | Active requests, expensive cached queries, Query Store |
-| [Blocking](Blocking/) | Current blocking chains and investigation |
-| [Security](Security/) | Logins, active sessions, database permissions |
+| [Performance](Performance/) | Active and long-running requests, expensive cached queries, Query Store, buffer cache |
+| [Blocking](Blocking/) | Blocking chains and open transactions |
+| [Security](Security/) | Logins, active sessions, database users and permissions |
 | [AlwaysOn](AlwaysOn/) | Availability Group and replica health |
 | [Backup](Backup/) | Backup history and latest backup status |
 | [Monitoring](Monitoring/) | Wait statistics |
-| [DatabaseHealth](DatabaseHealth/) | Database file size and growth |
+| [DatabaseHealth](DatabaseHealth/) | File size, autogrowth, log utilization, isolation settings |
 | [Indexes](Indexes/) | Missing-index investigation |
+| [Templates](Templates/) | Reusable query documentation template |
 
 ## Quick start
 
@@ -46,7 +47,7 @@ Scripts target SQL Server 2016+ unless stated otherwise. Version-specific featur
 - Scripts are read-only unless explicitly documented otherwise.
 - Time values are returned in the SQL Server host's local time unless stated otherwise.
 - Plan-cache and DMV data are transient and may be cleared by restart, cache eviction, failover, or manual reset.
-- Query Store is preferred for durable query-performance history when it is enabled and appropriately configured.
+- Query Store is preferred for durable historical analysis when it is enabled and appropriately configured.
 
 ## Planned additions
 
